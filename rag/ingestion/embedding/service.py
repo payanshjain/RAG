@@ -12,7 +12,6 @@ from rag.ingestion.models import Chunk, EmbeddedChunk
 
 logger = logging.getLogger(__name__)
 
-
 class DefaultEmbeddingService(EmbeddingService):
     def __init__(
         self,
@@ -28,7 +27,7 @@ class DefaultEmbeddingService(EmbeddingService):
 
     async def embed_chunks(self, chunks: List[Chunk]) -> List[EmbeddedChunk]:
         embedded: List[EmbeddedChunk] = []
-        failed_batches: List[int] = []  # FIX: track which batches failed
+        failed_batches: List[int] = []
 
         for batch_idx, chunk_batch in enumerate(batch(chunks, self._batch_size)):
             texts = [c.text for c in chunk_batch]
@@ -74,3 +73,4 @@ class DefaultEmbeddingService(EmbeddingService):
         raise RuntimeError(
             f"Embedding failed after {self._max_retries} retries"
         ) from last_error
+    

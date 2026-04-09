@@ -34,6 +34,10 @@ class RuleBasedChunker(Chunker):
                 )
             )
 
-            start = end - self._overlap
+            next_start = end - self._overlap
+            if next_start <= start:
+                break
+            start = next_start
 
         return chunks
+    
